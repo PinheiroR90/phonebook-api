@@ -1,0 +1,25 @@
+# ESTÁGIO 1: Construção da aplicação
+FROM maven:3.9.9-eclipse-temurin-21 AS build
+
+WORKDIR /app
+
+# Copia as configurações e o código-fonte
+COPY pom.xml .
+COPY src ./src
+
+# Compila, executa os testes e gera o JAR. (por equanto pular os testes: -DskipTests)
+RUN mvn -B clean package -DskipTests
+
+# ESTÁGIO 2: Execução da aplicação
+FROM eclipse-temurin:21-jre
+
+WORKDIR /app
+
+# Copia somente o JAR gerado no estágio anterior
+COPY --from=build /app/target/*.jar app.jar
+
+# Documenta a porta utilizada pela aplicação
+EXPOSE 8080
+
+# Inicializa o Spring Boot
+ENTRYPOINT ["java", "-jar", "app.jar"]
