@@ -1,4 +1,3 @@
-
 name: PhoneBook API - CI
 
 on:
@@ -18,12 +17,27 @@ jobs:
     name: Build and Test
     runs-on: ubuntu-latest
 
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: phonebook-api
+          POSTGRES_USER: rbsnpostgres
+          POSTGRES_PASSWORD: fortalezaec
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U rbsnpostgres -d phonebook-api"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Set up Java 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '21'
@@ -32,22 +46,23 @@ jobs:
       - name: Grant execute permission
         run: chmod +x mvnw
 
-      - name: Run tests
-        run: ./mvnw clean test
+      - name: Run tests and build JAR
+        env:
+          DB_URL: jdbc:postgresql://localhost:5432/phonebook-api
+          DB_USERNAME: rbsnpostgres
+          DB_PASSWORD: fortalezaec
+        run: ./mvnw clean package
 
       - name: Upload test reports
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: phonebook-test-reports
           path: target/surefire-reports/
           if-no-files-found: warn
 
-      - name: Build application
-        run: ./mvnw package -DskipTests
-
       - name: Upload application JAR
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: phonebook-api-jar
           path: target/*.jar
