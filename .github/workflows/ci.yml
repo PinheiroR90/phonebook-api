@@ -2,13 +2,16 @@
 name: PhoneBook API - CI
 
 on:
- push:
-  branches:
-   - main
+  push:
+    branches:
+      - main
 
- pull_request:
-   branches:
-    - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -32,5 +35,20 @@ jobs:
       - name: Run tests
         run: ./mvnw clean test
 
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phonebook-test-reports
+          path: target/surefire-reports/
+          if-no-files-found: warn
+
       - name: Build application
         run: ./mvnw package -DskipTests
+
+      - name: Upload application JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: phonebook-api-jar
+          path: target/*.jar
+          if-no-files-found: error
