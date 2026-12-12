@@ -9,7 +9,15 @@
         <version>4.1.3</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
-	<groupId>com.phone</groupId>
+    <repositories>
+        <repository>
+            <id>central-repo1</id>
+            <name>Maven Central Repo1</name>
+            <url>https://repo1.maven.org/maven2/</url>
+        </repository>
+    </repositories>
+
+    <groupId>com.phone</groupId>
 	<artifactId>phone-api</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name/>

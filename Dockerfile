@@ -8,8 +8,8 @@
     COPY src ./src
 
     # Compila, executa os testes e gera o JAR. (por equanto pular os testes: -DskipTests)
-    RUN mvn clean package -DskipTests -U
-
+    #RUN mvn clean package -DskipTests -U
+    RUN mvn clean package -DskipTests -U -Djava.net.preferIPv4Stack=true -Dmaven.repo.remote=https://repo1.maven.org/maven2/
 
     # ESTÁGIO 2: Execução da aplicação
     FROM eclipse-temurin:21-jre
