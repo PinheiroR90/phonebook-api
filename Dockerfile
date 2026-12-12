@@ -1,5 +1,7 @@
 # ESTÁGIO 1: Construção da aplicação
 FROM maven:3.9.9-eclipse-temurin-21 AS build
+FROM eclipse-temurin:21-jdk-jammy AS build
+
 
 WORKDIR /app
 
@@ -9,7 +11,7 @@ COPY src ./src
 
 # Compila, executa os testes e gera o JAR. (por equanto pular os testes: -DskipTests)
 #RUN mvn -B clean package -DskipTests
-RUN ./mvnw clean package -DskipTests -U
+RUN mvn clean package -DskipTests -U
 
 
 # ESTÁGIO 2: Execução da aplicação
