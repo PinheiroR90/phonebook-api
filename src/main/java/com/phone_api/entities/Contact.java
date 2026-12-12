@@ -13,12 +13,14 @@ public class Contact {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
-    @Column(nullable = false)
-    @NotBlank(message = "Nome precisa ter 3 ou mais caracteres")
+
+    @Column(nullable = false, length = 100)
     private String name;
+
+    @Column(unique = true, length = 255)
     private String email;
-    @NotBlank(message = "Telefone obrigatório")
-    @Column(nullable = false)
+
+    @Column(nullable = false, length = 30)
     private String phone;
 
     public Contact() {

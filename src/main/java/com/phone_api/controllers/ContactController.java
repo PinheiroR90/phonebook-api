@@ -2,7 +2,6 @@ package com.phone_api.controllers;
 
 import com.phone_api.dto.RequestContactDTO;
 import com.phone_api.dto.ResponseContactDTO;
-import com.phone_api.entities.Contact;
 import com.phone_api.services.ContactService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -10,7 +9,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 import java.util.UUID;
 
 @RestController
