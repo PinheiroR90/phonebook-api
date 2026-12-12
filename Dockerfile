@@ -8,7 +8,9 @@ COPY pom.xml .
 COPY src ./src
 
 # Compila, executa os testes e gera o JAR. (por equanto pular os testes: -DskipTests)
-RUN mvn -B clean package -DskipTests
+#RUN mvn -B clean package -DskipTests
+RUN ./mvnw clean package -DskipTests -U
+
 
 # ESTÁGIO 2: Execução da aplicação
 FROM eclipse-temurin:21-jre
